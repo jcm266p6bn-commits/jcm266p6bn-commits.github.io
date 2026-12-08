@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books — Calculational Mathematics, 3D Engine &amp; Hard SF</title>
+  <title>Books &amp; Works — Yusuke Kajimoto</title>
   <style>
     :root,
     html[data-theme="paper"] {
@@ -166,12 +166,19 @@
     .hero h1 {
       font-size: 1.85rem;
       line-height: 1.35;
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.35rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
 
-    .hero p {
+    .hero-byline {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero p.hero-lead {
       margin: 0;
       color: var(--ink-soft);
       font-size: 0.98rem;
@@ -341,54 +348,56 @@
 
       const THEME_KEY = "calc_math_theme";
       const LANG_KEY = "calc_math_lang";
-      const REPO_URL = "https://github.com/jcm266p6bn-commits/books";
+      const GITHUB_URL = "https://github.com/jcm266p6bn-commits";
 
       const I18N = {
         ja: {
-          pageTitle: "個人書斎 — 計算的数学・3Dエンジン・ハードSF",
+          pageTitle: "Books & Works — 梶本裕介",
           topbarTitle: "Books & Works",
           themes: { paper: "紙", sepia: "セピア", ink: "墨" },
           heroTitle: "Books & Works",
+          heroByline: "梶本裕介 / Yusuke Kajimoto",
           heroLead: "計算的推論（Calculational Style）に基づく数学書・技術書、および数理と物理を軸にしたハードSF小説を、外部依存ゼロのオフライン対応 HTML + ネイティブ MathML Core 形式で執筆・公開しています。",
           secAvailable: "公開中",
           secForthcoming: "執筆中・公開準備中",
-          calcTitle: "Calculational Style 数学教科書（仮題）",
-          calcBadge: "第1章 公開中",
-          calcDesc: "少数の公理と推論規則から、純粋な記号変形だけで古典論理・順序論・関係代数へと組み上げる対話型テキスト。ブラウザ内蔵の MathML Core 描画、双方向参照ドロワー、依存グラフ（DAG）自動検証、ヒント隠し・ステップ演習機能を備えています。",
-          ch1Label: "第0部 第1章：命題計算を読む →",
-          ch1Meta: "日英切替対応・オフライン動作",
-          calcNext: "今後の予定：第2章「述語計算」、付録 A1「命題論理の構文とメタ定理」",
+          calcTitle: "計算的数学入門",
+          calcBadge: "第1章・付録A1 公開中",
+          calcDesc: "少数の純粋な代数的公理と推論規則から、記号変形だけで古典論理・順序論・関係代数へと組み上げる対話型テキスト。ブラウザ内蔵の MathML Core 描画、双方向参照ドロワー、依存グラフ（DAG）自動検証、ヒント隠し・ステップ演習機能を備えています。",
+          calcLinkLabel: "表紙・目次を開く（計算的数学入門） →",
+          calcLinkMeta: "日英切替対応・オフライン動作",
+          calcNext: "収録済み：第0部 第1章「命題計算」、付録 A1「命題論理の構文とメタ定理」／執筆予定：第2章「述語計算」",
           engineTitle: "純粋関数型リアクティブ3Dエンジンの理論と実践",
           engineBadge: "設計完了・執筆準備中",
           engineDesc: "Allegory Theory、Bird–Meertens Formalism、射影・共形幾何代数（PGA ↪ CGA）、超準モナド関係による Choquet 空間、非滑らか力学、余代数 MSF を1本の計算的推論で貫き、Haskell と Compute Shader による実装へ着地させる独立モノグラフ。",
           novelTitle: "TRIVIA ——純白の繭と三叉路の月——",
           novelBadge: "第1部 完結・公開準備中",
           novelDesc: "偽の真空崩壊を誘発するトポロジカル欠陥知性体との戦いのなか、部品化された人間・生体演算素子ニンファ・量子AIという三種の知性が、構造的同型性と自己組織化臨界（SOC）を通じて結びついていくハードSF長編。",
-          footerNote: "自分のペースで少しずつ執筆・更新しています。",
-          repoLabel: "GitHub リポジトリ"
+          footerNote: "© 梶本裕介 — 自分のペースで少しずつ執筆・更新しています。",
+          githubLabel: "GitHub"
         },
         en: {
-          pageTitle: "Books — Calculational Mathematics, 3D Engine & Hard SF",
+          pageTitle: "Books & Works — Yusuke Kajimoto",
           topbarTitle: "Books & Works",
           themes: { paper: "Paper", sepia: "Sepia", ink: "Ink" },
           heroTitle: "Books & Works",
+          heroByline: "Yusuke Kajimoto",
           heroLead: "An independent digital bookshelf of calculational mathematics textbooks, functional 3D graphics monographs, and hard science fiction—authored as zero-dependency, offline-ready HTML with native MathML Core.",
           secAvailable: "Available Now",
           secForthcoming: "In Progress & Forthcoming",
-          calcTitle: "Calculational Mathematics (Work in Progress)",
-          calcBadge: "Chapter 1 Live",
-          calcDesc: "An interactive textbook constructing classical logic, order theory, and relational algebra purely through calculational proofs from minimal axioms. Features native MathML Core rendering, bidirectional reference drawers, automated DAG verification, hide-hints mode, and step-by-step practice.",
-          ch1Label: "Read Part 0, Chapter 1: Propositional Calculus →",
-          ch1Meta: "EN / JA toggle · Works offline",
-          calcNext: "Planned next: Chapter 2 (Predicate Calculus), Appendix A1 (Syntax and Meta-Theorems).",
+          calcTitle: "An Introduction to Calculational Mathematics",
+          calcBadge: "Ch. 1 & Appendix A1 Live",
+          calcDesc: "An interactive textbook constructing classical logic, order theory, and relational algebra purely through calculational proofs from minimal algebraic axioms. Features native MathML Core rendering, bidirectional reference drawers, automated DAG verification, hide-hints mode, and step-by-step practice.",
+          calcLinkLabel: "Open Book Cover & Contents →",
+          calcLinkMeta: "EN / JA toggle · Works offline",
+          calcNext: "Included: Part 0, Chapter 1 (Propositional Calculus) & Appendix A1 (Syntax and Meta-Theorems) · Next: Chapter 2 (Predicate Calculus).",
           engineTitle: "Theory and Practice of a Purely Functional Reactive 3D Engine",
           engineBadge: "In Preparation",
           engineDesc: "A self-contained monograph deriving a 3D engine from Allegory Theory, Bird–Meertens Formalism, Projective and Conformal Geometric Algebra (PGA ↪ CGA), Choquet spaces via nonstandard monadic relations, nonsmooth mechanics, and coalgebraic MSFs—implemented in Haskell and Compute Shaders.",
           novelTitle: "TRIVIA — The White Cocoon and the Moon of the Crossroads",
           novelBadge: "Japanese Edition · Preparing Release",
           novelDesc: "A hard science fiction novel exploring structural isomorphism and self-organized criticality (SOC) among three instrumentalized intelligences—human, biological neural units, and quantum AI—facing topological-defect predators of the false vacuum. (Part 1 complete in Japanese.)",
-          footerNote: "Written and updated slowly at my own pace.",
-          repoLabel: "GitHub Repository"
+          footerNote: "© Yusuke Kajimoto — Written and updated slowly at my own pace.",
+          githubLabel: "GitHub"
         }
       };
 
@@ -444,12 +453,13 @@
           btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === currentTheme));
         });
 
-        const ch1Href = `/books/calcmath/part0_ch01.html?lang=${currentLang}`;
+        const calcHref = `./calcmath/index.html?lang=${currentLang}`;
 
         document.getElementById("shelf-main").innerHTML = `
           <section class="hero">
             <h1>${t.heroTitle}</h1>
-            <p>${t.heroLead}</p>
+            <p class="hero-byline">${t.heroByline}</p>
+            <p class="hero-lead">${t.heroLead}</p>
           </section>
 
           <div class="section-label">${t.secAvailable}</div>
@@ -461,8 +471,8 @@
             <p class="work-desc">${t.calcDesc}</p>
             <ul class="chapter-list">
               <li>
-                <a class="chapter-link" href="${ch1Href}">${t.ch1Label}</a>
-                <span class="chapter-meta">${t.ch1Meta}</span>
+                <a class="chapter-link" href="${calcHref}">${t.calcLinkLabel}</a>
+                <span class="chapter-meta">${t.calcLinkMeta}</span>
               </li>
             </ul>
             <p class="work-footnote">${t.calcNext}</p>
@@ -488,7 +498,7 @@
           <footer class="shelf-footer">
             <span>${t.footerNote}</span>
             <div class="footer-links">
-              <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${t.repoLabel}</a>
+              <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">${t.githubLabel}</a>
               <!-- 将来の直販・通知リンク用スロット
               <a href="https://example.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
               <a href="https://example.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>

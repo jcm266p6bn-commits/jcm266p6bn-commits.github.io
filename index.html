@@ -286,8 +286,36 @@
       color: var(--muted);
     }
 
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+      margin: 0.65rem 0 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+    }
+
+    .quick-link {
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 0.16rem 0.52rem;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .quick-link:hover,
+    .quick-link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      outline: none;
+    }
+
     .work-footnote {
-      margin: 0.75rem 0 0;
+      margin: 0.8rem 0 0;
       font-size: 0.85rem;
       color: var(--muted);
     }
@@ -361,11 +389,17 @@
           secAvailable: "公開中",
           secForthcoming: "執筆中・公開準備中",
           calcTitle: "計算的数学入門",
-          calcBadge: "第1章・付録A1 公開中",
-          calcDesc: "少数の純粋な代数的公理と推論規則から、記号変形だけで古典論理・順序論・関係代数へと組み上げる対話型テキスト。ブラウザ内蔵の MathML Core 描画、双方向参照ドロワー、依存グラフ（DAG）自動検証、ヒント隠し・ステップ演習機能を備えています。",
+          calcBadge: "第0部 完結・公開中",
+          calcDesc: "同値変形と計算的推論（Calculational Style）を軸に、命題論理・述語論理から集合・順序・束・圏論・プログラム計算までを一本の流れとして組み上げる対話型テキスト。ブラウザ内蔵の MathML Core 描画、全章横断の双方向参照ドロワー・法則検索、依存グラフ（DAG）自動検証、ヒント隠し・ステップ演習機能を備えています。",
           calcLinkLabel: "表紙・目次を開く（計算的数学入門） →",
-          calcLinkMeta: "日英切替対応・オフライン動作",
-          calcNext: "収録済み：第0部 第1章「命題計算」、付録 A1「命題論理の構文とメタ定理」／執筆予定：第2章「述語計算」",
+          calcLinkMeta: "日英切替・横断検索・オフライン動作",
+          calcChapters: [
+            { id: "part0_ch01", label: "第1章 命題計算" },
+            { id: "part0_ch02", label: "第2章 述語計算" },
+            { id: "app_a1", label: "付録 A1 命題論理の構文とメタ定理" },
+            { id: "app_a2", label: "付録 A2 一階述語論理の構文とメタ定理" }
+          ],
+          calcNext: "第0部「計算的推論のエンジン」（本編2章・付録2章）完結／執筆予定：第1部「集合・クラス論」以降",
           engineTitle: "純粋関数型リアクティブ3Dエンジンの理論と実践",
           engineBadge: "設計完了・執筆準備中",
           engineDesc: "Allegory Theory、Bird–Meertens Formalism、射影・共形幾何代数（PGA ↪ CGA）、超準モナド関係による Choquet 空間、非滑らか力学、余代数 MSF を1本の計算的推論で貫き、Haskell と Compute Shader による実装へ着地させる独立モノグラフ。",
@@ -385,11 +419,17 @@
           secAvailable: "Available Now",
           secForthcoming: "In Progress & Forthcoming",
           calcTitle: "An Introduction to Calculational Mathematics",
-          calcBadge: "Ch. 1 & Appendix A1 Live",
-          calcDesc: "An interactive textbook constructing classical logic, order theory, and relational algebra purely through calculational proofs from minimal algebraic axioms. Features native MathML Core rendering, bidirectional reference drawers, automated DAG verification, hide-hints mode, and step-by-step practice.",
+          calcBadge: "Part 0 Complete · Live",
+          calcDesc: "An interactive textbook building a unified path from propositional and predicate logic to sets, order, lattices, category theory, and program calculation—guided by equivalence and the calculational style. Features native MathML Core rendering, cross-chapter bidirectional reference drawers and law search, automated DAG verification, hide-hints mode, and step-by-step practice.",
           calcLinkLabel: "Open Book Cover & Contents →",
-          calcLinkMeta: "EN / JA toggle · Works offline",
-          calcNext: "Included: Part 0, Chapter 1 (Propositional Calculus) & Appendix A1 (Syntax and Meta-Theorems) · Next: Chapter 2 (Predicate Calculus).",
+          calcLinkMeta: "EN / JA toggle · Cross-chapter search · Offline",
+          calcChapters: [
+            { id: "part0_ch01", label: "Ch. 1: Propositional Calculus" },
+            { id: "part0_ch02", label: "Ch. 2: Predicate Calculus" },
+            { id: "app_a1", label: "Appendix A1: Propositional Meta-Theory" },
+            { id: "app_a2", label: "Appendix A2: First-Order Meta-Theory" }
+          ],
+          calcNext: "Part 0 (The Engine of Calculational Reasoning — 2 chapters & 2 appendices) complete · Next: Part 1 (Sets & Classes) and beyond.",
           engineTitle: "Theory and Practice of a Purely Functional Reactive 3D Engine",
           engineBadge: "In Preparation",
           engineDesc: "A self-contained monograph deriving a 3D engine from Allegory Theory, Bird–Meertens Formalism, Projective and Conformal Geometric Algebra (PGA ↪ CGA), Choquet spaces via nonstandard monadic relations, nonsmooth mechanics, and coalgebraic MSFs—implemented in Haskell and Compute Shaders.",
@@ -454,6 +494,9 @@
         });
 
         const calcHref = `./calcmath/index.html?lang=${currentLang}`;
+        const quickLinksHtml = t.calcChapters
+          .map((ch) => `<a class="quick-link" href="./calcmath/index.html#ch=${ch.id}&lang=${currentLang}">${ch.label}</a>`)
+          .join("");
 
         document.getElementById("shelf-main").innerHTML = `
           <section class="hero">
@@ -475,6 +518,7 @@
                 <span class="chapter-meta">${t.calcLinkMeta}</span>
               </li>
             </ul>
+            <div class="quick-links">${quickLinksHtml}</div>
             <p class="work-footnote">${t.calcNext}</p>
           </article>
 

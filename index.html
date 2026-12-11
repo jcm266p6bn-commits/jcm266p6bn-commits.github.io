@@ -242,10 +242,20 @@
       border-color: var(--ok);
     }
 
+    .status-badge.roadmap {
+      color: var(--accent);
+      background: var(--accent-bg);
+      border-color: var(--accent-underline);
+    }
+
     .work-desc {
       margin: 0.45rem 0 0.9rem;
       color: var(--ink-soft);
       font-size: 0.95rem;
+    }
+
+    .work-card.upcoming .work-desc:last-child {
+      margin-bottom: 0;
     }
 
     .chapter-list {
@@ -400,9 +410,16 @@
             { id: "app_a2", label: "付録 A2 一階述語論理の構文とメタ定理" }
           ],
           calcNext: "第0部「計算的推論のエンジン」（本編2章・付録2章）完結／執筆予定：第1部「集合・クラス論」以降",
-          engineTitle: "純粋関数型リアクティブ3Dエンジンの理論と実践",
-          engineBadge: "設計完了・執筆準備中",
-          engineDesc: "Allegory Theory、Bird–Meertens Formalism、射影・共形幾何代数（PGA ↪ CGA）、超準モナド関係による Choquet 空間、非滑らか力学、余代数 MSF を1本の計算的推論で貫き、Haskell と Compute Shader による実装へ着地させる独立モノグラフ。",
+          algarithTitle: "算数 (algebraically!)",
+          algarithBadge: "表紙・目次 公開中",
+          algarithDesc: "最小限の代数的インターフェース（順序環・Galois 接続・整除束・次元解析・2D 共形幾何代数）と計算的推論（Calculational Style）を軸に、小学校の算数から離散数学・定規とコンパスの作図までを組み直すインタラクティブ教科書。",
+          algarithLinkLabel: "表紙・目次を開く（算数 (algebraically!)） →",
+          algarithLinkMeta: "日英切替対応・全10章＋付録（執筆予定）",
+          engineTitle: "純粋関数型リアクティブ3Dエンジンの理論と実装",
+          engineBadge: "表紙・目次 公開中",
+          engineDesc: "Allegory Theory、Bird–Meertens Formalism（BMF）、射影・共形幾何代数（PGA ↪ CGA）、超準モナド関係による Choquet 空間、ミニマル理論物理学、Algebra-Driven Design と余代数 MSF を1本の計算的推論で貫き、4×4 行列も固定機能ラスタライザも使わずに Haskell ＋ WebGPU Compute Shader で 3D ゲームエンジンを構築する独立モノグラフ。",
+          engineLinkLabel: "表紙・全体ロードマップを開く →",
+          engineLinkMeta: "日英切替対応・全11章＋付録（執筆予定）",
           novelTitle: "TRIVIA ——純白の繭と三叉路の月——",
           novelBadge: "第1部 完結・公開準備中",
           novelDesc: "偽の真空崩壊を誘発するトポロジカル欠陥知性体との戦いのなか、部品化された人間・生体演算素子ニンファ・量子AIという三種の知性が、構造的同型性と自己組織化臨界（SOC）を通じて結びついていくハードSF長編。",
@@ -430,9 +447,16 @@
             { id: "app_a2", label: "Appendix A2: First-Order Meta-Theory" }
           ],
           calcNext: "Part 0 (The Engine of Calculational Reasoning — 2 chapters & 2 appendices) complete · Next: Part 1 (Sets & Classes) and beyond.",
-          engineTitle: "Theory and Practice of a Purely Functional Reactive 3D Engine",
-          engineBadge: "In Preparation",
-          engineDesc: "A self-contained monograph deriving a 3D engine from Allegory Theory, Bird–Meertens Formalism, Projective and Conformal Geometric Algebra (PGA ↪ CGA), Choquet spaces via nonstandard monadic relations, nonsmooth mechanics, and coalgebraic MSFs—implemented in Haskell and Compute Shaders.",
+          algarithTitle: "Arithmetic, Algebraically!",
+          algarithBadge: "Cover & Roadmap Live",
+          algarithDesc: "An interactive textbook rebuilding elementary arithmetic, discrete math, and compass-and-straightedge constructions through minimal algebraic APIs—ordered rings, Galois connections, divisibility lattices, dimensional analysis, and 2D conformal geometric algebra—guided by the calculational style.",
+          algarithLinkLabel: "Open Cover & Table of Contents →",
+          algarithLinkMeta: "EN / JA toggle · 10 chapters + appendix (planned)",
+          engineTitle: "Purely Functional Reactive 3D Engines: Theory and Implementation",
+          engineBadge: "Cover & Roadmap Live",
+          engineDesc: "A self-contained monograph building a purely functional reactive 3D game engine in Haskell and WebGPU Compute Shaders—without 4×4 matrices or fixed-function rasterization—along a single calculational path through Allegory Theory, Bird–Meertens Formalism (BMF), Projective and Conformal Geometric Algebra (PGA ↪ CGA), Choquet spaces via nonstandard monads, minimal theoretical physics, Algebra-Driven Design, and coalgebraic MSFs.",
+          engineLinkLabel: "Open Cover & Roadmap →",
+          engineLinkMeta: "EN / JA toggle · 11 chapters + appendices (planned)",
           novelTitle: "TRIVIA — The White Cocoon and the Moon of the Crossroads",
           novelBadge: "Japanese Edition · Preparing Release",
           novelDesc: "A hard science fiction novel exploring structural isomorphism and self-organized criticality (SOC) among three instrumentalized intelligences—human, biological neural units, and quantum AI—facing topological-defect predators of the false vacuum. (Part 1 complete in Japanese.)",
@@ -494,6 +518,8 @@
         });
 
         const calcHref = `./calcmath/index.html?lang=${currentLang}`;
+        const algarithHref = `./algarith/index.html?lang=${currentLang}`;
+        const pfr3dHref = `./pfr3d/index.html?lang=${currentLang}`;
         const quickLinksHtml = t.calcChapters
           .map((ch) => `<a class="quick-link" href="./calcmath/index.html#ch=${ch.id}&lang=${currentLang}">${ch.label}</a>`)
           .join("");
@@ -525,10 +551,30 @@
           <div class="section-label">${t.secForthcoming}</div>
           <article class="work-card upcoming">
             <div class="work-head">
+              <h2 class="work-title">${t.algarithTitle}</h2>
+              <span class="status-badge roadmap">${t.algarithBadge}</span>
+            </div>
+            <p class="work-desc">${t.algarithDesc}</p>
+            <ul class="chapter-list">
+              <li>
+                <a class="chapter-link" href="${algarithHref}">${t.algarithLinkLabel}</a>
+                <span class="chapter-meta">${t.algarithLinkMeta}</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="work-card upcoming">
+            <div class="work-head">
               <h2 class="work-title">${t.engineTitle}</h2>
-              <span class="status-badge">${t.engineBadge}</span>
+              <span class="status-badge roadmap">${t.engineBadge}</span>
             </div>
             <p class="work-desc">${t.engineDesc}</p>
+            <ul class="chapter-list">
+              <li>
+                <a class="chapter-link" href="${pfr3dHref}">${t.engineLinkLabel}</a>
+                <span class="chapter-meta">${t.engineLinkMeta}</span>
+              </li>
+            </ul>
           </article>
 
           <article class="work-card upcoming">
